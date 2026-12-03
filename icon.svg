@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B2545"/>
+      <stop offset="100%" stop-color="#145374"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="url(#bg)" stroke="#38BDF8" stroke-width="3"/>
+  <!-- PCB traces -->
+  <g stroke="#34D399" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M24 38 H44"/>
+    <path d="M24 64 H44"/>
+    <path d="M24 90 H44"/>
+    <path d="M84 38 H104"/>
+    <path d="M84 64 H104"/>
+    <path d="M84 90 H104"/>
+    <path d="M46 22 V42"/>
+    <path d="M64 22 V42"/>
+    <path d="M82 22 V42"/>
+    <path d="M46 86 V106"/>
+    <path d="M64 86 V106"/>
+    <path d="M82 86 V106"/>
+  </g>
+  <!-- Via pads -->
+  <g fill="#FBBF24">
+    <circle cx="24" cy="38" r="4.5"/>
+    <circle cx="24" cy="64" r="4.5"/>
+    <circle cx="24" cy="90" r="4.5"/>
+    <circle cx="104" cy="38" r="4.5"/>
+    <circle cx="104" cy="64" r="4.5"/>
+    <circle cx="104" cy="90" r="4.5"/>
+  </g>
+  <!-- Center IC -->
+  <rect x="40" y="40" width="48" height="48" rx="10" fill="#0F172A" stroke="url(#chip)" stroke-width="4"/>
+  <circle cx="51" cy="51" r="3.5" fill="#38BDF8"/>
+  <path d="M53 72 L61 56 L68 68 L75 59" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

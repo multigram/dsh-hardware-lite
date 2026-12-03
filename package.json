@@ -1,0 +1,78 @@
+{
+  "name": "dsh-hardware-lite",
+  "version": "0.1.0",
+  "description": "Free KiCad & hardware design starter kit for DeepSeek Harness — bundles a Lite 5-step hardware Skill plus native KiCad CLI tools (board summary, ERC/DRC checks, 3D & layer previews).",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "assets/hardware-design-lite/SKILL.md",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README_zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "kicad",
+    "pcb",
+    "hardware",
+    "electronics",
+    "eda",
+    "erc",
+    "drc",
+    "skill"
+  ],
+  "author": "multigram",
+  "license": "MIT",
+  "homepage": "https://github.com/multigram/dsh-hardware-lite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multigram/dsh-hardware-lite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/multigram/dsh-hardware-lite/issues"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "dsh": ">=0.2.0-rc.1 <0.3.0 || >=0.2.1-rc.1 <0.3.0 || >=0.2.2-rc.1 <0.3.0 || >=0.2.3-alpha.1 <0.3.0 || >=0.2.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.3.0 || >=0.2.1-rc.1 <0.3.0 || >=0.2.2-rc.1 <0.3.0 || >=0.2.3-alpha.1 <0.3.0 || >=0.2.0 <0.3.0",
+    "@deepseek-ai/dsh-skill": ">=0.2.0-rc.1 <0.3.0 || >=0.2.1-rc.1 <0.3.0 || >=0.2.2-rc.1 <0.3.0 || >=0.2.3-alpha.1 <0.3.0 || >=0.2.0 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-skill": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.0-rc.2": "compatible",
+        "0.2.1-rc.2": "compatible",
+        "0.2.2-rc.4": "compatible",
+        "0.2.2-rc.5": "compatible",
+        "0.2.3-alpha.3": "compatible"
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  }
+}
