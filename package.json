@@ -1,6 +1,6 @@
 {
   "name": "dsh-hardware-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Free KiCad & hardware design starter kit for DeepSeek Harness — bundles a Lite 5-step hardware Skill plus native KiCad CLI tools (board summary, ERC/DRC checks, 3D & layer previews).",
   "icon": "icon.svg",
   "type": "module",
@@ -50,6 +50,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/schemastery": "^3.18.0",
     "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.3.0 || >=0.2.1-rc.1 <0.3.0 || >=0.2.2-rc.1 <0.3.0 || >=0.2.3-alpha.1 <0.3.0 || >=0.2.0 <0.3.0",
     "@deepseek-ai/dsh-skill": ">=0.2.0-rc.1 <0.3.0 || >=0.2.1-rc.1 <0.3.0 || >=0.2.2-rc.1 <0.3.0 || >=0.2.3-alpha.1 <0.3.0 || >=0.2.0 <0.3.0"
   },

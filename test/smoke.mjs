@@ -2,7 +2,14 @@ import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { findKiCadCli, inspectKiCadFile, renderKiCadPreview, runKiCadCheck } from '../lib/kicad.js'
+import {
+  findKiCadCli,
+  inspectKiCadFile,
+  isAllowedKiCadCliBasename,
+  renderKiCadPreview,
+  runKiCadCheck,
+  verifyKiCadCliPath,
+} from '../lib/kicad.js'
 import { parseSkillFrontmatter, registerBundledSkills } from '../lib/skill-provider.js'
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -93,7 +100,29 @@ async function testKiCadIntegration() {
   }
 }
 
+async function testExecutableSecurityBoundary() {
+  // 1. Model tool parameters must never expose arbitrary executable path override
+  const indexSrc = await readFile(join(rootDir, 'index.js'), 'utf8')
+  assert.doesNotMatch(indexSrc, /args\.kicadCliPath/, 'Tool execute must never read executable path from LLM args')
+
+  // 2. Non-kicad-cli executables must always be rejected
+  assert.equal(isAllowedKiCadCliBasename('C:\\Windows\\System32\\cmd.exe'), false)
+  assert.equal(isAllowedKiCadCliBasename('/bin/sh'), false)
+  assert.equal(isAllowedKiCadCliBasename('powershell.exe'), false)
+  assert.equal(await verifyKiCadCliPath('C:\\Windows\\System32\\cmd.exe'), null)
+  assert.equal(await verifyKiCadCliPath('/bin/sh'), null)
+  assert.equal(await verifyKiCadCliPath('kicad-cli.exe'), null, 'Relative paths must be rejected by verifyKiCadCliPath')
+
+  const expectedValid = process.platform === 'win32'
+    ? 'C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.exe'
+    : '/usr/bin/kicad-cli'
+  assert.equal(isAllowedKiCadCliBasename(expectedValid), true)
+
+  console.log('[PASS] Executable security boundary validated')
+}
+
 await testManifestAndStoreContract()
+await testExecutableSecurityBoundary()
 await testSkillProvider()
 await testKiCadIntegration()
 console.log('[ALL SMOKE TESTS PASSED]')

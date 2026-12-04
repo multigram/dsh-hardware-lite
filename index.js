@@ -1,9 +1,16 @@
+import Schema from '@deepseek-ai/schemastery'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { inspectKiCadFile, renderKiCadPreview, runKiCadCheck } from './lib/kicad.js'
 import { registerBundledSkills } from './lib/skill-provider.js'
 
 export const name = 'dsh-hardware-lite'
 export const inject = []
+
+export const Config = Schema.object({
+  kicadCliPath: Schema.string().description(
+    'Optional absolute path to a verified KiCad kicad-cli executable (must end with kicad-cli or kicad-cli.exe). Leave empty for automatic KiCad 8/9/10 detection.',
+  ),
+})
 
 function formatInspectMarkdown(info) {
   if (info.kind === 'pcb') {
@@ -75,7 +82,7 @@ function formatCheckMarkdown(result) {
   if (!result.passed) {
     lines.push(
       '',
-      '_Tip: Need automated multi-layer layout/routing cleanup and fab-ready order checklists? Check out the full `hardware-design-to-order` Skill by `@multigram`._',
+      '_Tip: Need full production-grade multi-layer layout/routing cleanup and fab-ready order workflows? See `hardware-design-to-order` Pro by `@multigram` (https://afdian.com/a/multigram)._',
     )
   }
   return lines.join('\n')
@@ -105,7 +112,11 @@ function formatRenderMarkdown(result) {
   return lines.join('\n')
 }
 
-function registerKiCadTools(ctx) {
+function registerKiCadTools(ctx, config) {
+  const configuredCliPath = typeof config?.kicadCliPath === 'string' && config.kicadCliPath.trim()
+    ? config.kicadCliPath.trim()
+    : undefined
+
   ctx.tools.register(
     defineTool({
       name: 'hw_inspect_kicad',
@@ -147,10 +158,6 @@ function registerKiCadTools(ctx) {
           type: 'string',
           description: 'Optional directory to save the raw JSON ERC/DRC report.',
         },
-        kicadCliPath: {
-          type: 'string',
-          description: 'Optional explicit path to kicad-cli executable.',
-        },
       },
       output: {
         schema: { type: 'object', additionalProperties: true },
@@ -161,7 +168,7 @@ function registerKiCadTools(ctx) {
           filePath: args.filePath,
           checkType: args.checkType,
           outputDir: args.outputDir,
-          cliPath: args.kicadCliPath,
+          cliPath: configuredCliPath,
           signal: exec?.signal,
         })
       },
@@ -200,10 +207,6 @@ function registerKiCadTools(ctx) {
           type: 'boolean',
           description: 'If true, also export each copper layer + Edge.Cuts as SVG files.',
         },
-        kicadCliPath: {
-          type: 'string',
-          description: 'Optional explicit path to kicad-cli executable.',
-        },
       },
       output: {
         schema: { type: 'object', additionalProperties: true },
@@ -217,7 +220,7 @@ function registerKiCadTools(ctx) {
           width: args.width,
           height: args.height,
           exportLayers: Boolean(args.exportLayers),
-          cliPath: args.kicadCliPath,
+          cliPath: configuredCliPath,
           signal: exec?.signal,
         })
       },
@@ -225,9 +228,9 @@ function registerKiCadTools(ctx) {
   )
 }
 
-export function apply(ctx) {
+export function apply(ctx, config = {}) {
   ctx.inject(['tools'], (toolCtx) => {
-    registerKiCadTools(toolCtx)
+    registerKiCadTools(toolCtx, config)
   })
 
   ctx.inject(['skills'], (skillCtx) => {

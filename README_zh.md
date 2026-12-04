@@ -33,9 +33,15 @@ dsh plugin --profile web add dsh-hardware-lite
 dsh plugin --profile web add github:multigram/dsh-hardware-lite
 ```
 
-### 环境要求
+### 环境要求与自定义 KiCad 路径
 - **DeepSeek Harness** `0.2.x`（已验证兼容 `0.2.2-rc.5` / `0.2.3-alpha.3`）
-- 本机安装 **KiCad 8 / 9 / 10** 即可启用 `hw_run_checks` 和 `hw_render_preview`（自定义安装路径可通过环境变量 `KICAD_CLI` 指定）。即使未安装 KiCad，`hw_inspect_kicad` 和 `hardware-design-lite` Skill 也可直接使用。
+- 本机安装 **KiCad 8 / 9 / 10** 即可启用 `hw_run_checks` 和 `hw_render_preview`。即使未安装 KiCad，`hw_inspect_kicad` 和 `hardware-design-lite` Skill 也可直接使用。
+- **安全边界**：工具入参**不允许模型指定本机可执行程序路径**，自动探测仅限标准 KiCad 安装目录与合法 `kicad-cli` / `kicad-cli.exe` 二进制。如 KiCad 安装在自定义目录，可在用户 profile 的 `cordis.patch.yml` 中显式配置（或设置环境变量 `KICAD_CLI`）：
+  ```yaml
+  - id: dsh-hardware-lite
+    config:
+      kicadCliPath: "C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.exe"
+  ```
 
 ---
 
@@ -78,7 +84,7 @@ dsh plugin --profile web add github:multigram/dsh-hardware-lite
 | 按风险触发的仿真分析与实战避坑库 | — | 支持（仿真验证 + 47 版踩坑教训库） |
 | 成本控制、器件供货替代与嘉立创量产下单包 | — | 支持（完整首板交付与 SMT 装配规范） |
 
-如果你需要从想法到**可直接发厂量产（4 层无线板、工业级 FOC 电机驱动板、零人工干预闭环）**的完整生产级 Skill **`hardware-design-to-order`**，欢迎在 **小红书搜索 `@multigram`** 获取或咨询。
+如果你需要从想法到**可直接发厂量产（4 层无线板、工业级 FOC 电机驱动板、零人工干预闭环）**的完整生产级 Skill **`hardware-design-to-order` Pro**，或 1v1 硬件/AI 工作流调通支持，欢迎访问 **[@multigram 爱发电主页](https://afdian.com/a/multigram)** 或在 **小红书搜索 `@multigram`** 获取。
 
 ---
 

@@ -47,4 +47,4 @@ Before touching any `.kicad_sch` or `.kicad_pcb` file, confirm and write down:
 ---
 
 > **Want full end-to-end production-grade hardware automation?**
-> `hardware-design-lite` is the open-source starter workflow. For complex 4-layer boards, automated Freerouting + 2D copper geometry audits, strict 14-gate fabrication/SMT checklists, RF/high-speed rules, and zero-intervention production packages, check out the full **`hardware-design-to-order`** Skill by **@multigram** (Xiaohongshu / GitHub).
+> `hardware-design-lite` is the open-source starter workflow. For complex 4-layer boards, deep PCB layout/routing cleanup & via stitching, risk-triggered simulation, and fab-ready order packages, check out the full **`hardware-design-to-order` Pro Skill** by **@multigram**: https://afdian.com/a/multigram

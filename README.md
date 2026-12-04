@@ -34,9 +34,15 @@ Because `dsh-hardware-lite` ships pure ESM JavaScript with zero runtime dependen
 dsh plugin --profile web add github:multigram/dsh-hardware-lite
 ```
 
-### Prerequisites
+### Prerequisites & Custom KiCad Path
 - **DeepSeek Harness** `0.2.x` (`0.2.0-rc.2` / `0.2.1-rc.2` / `0.2.2-rc.5` / `0.2.3-alpha.3`)
-- **KiCad 8 / 9 / 10** installed locally for `hw_run_checks` and `hw_render_preview` (optional: set `KICAD_CLI` env var if installed in a custom directory). `hw_inspect_kicad` and the bundled `hardware-design-lite` Skill work even without KiCad installed!
+- **KiCad 8 / 9 / 10** installed locally for `hw_run_checks` and `hw_render_preview`. `hw_inspect_kicad` and the bundled `hardware-design-lite` Skill work even without KiCad installed.
+- **Security**: The model can never choose an arbitrary executable path. If KiCad is installed in a non-standard directory, configure `kicadCliPath` in your profile's `cordis.patch.yml` (or set the `KICAD_CLI` environment variable); only verified `kicad-cli` / `kicad-cli.exe` binaries are accepted:
+  ```yaml
+  - id: dsh-hardware-lite
+    config:
+      kicadCliPath: "C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.exe"
+  ```
 
 ---
 
@@ -79,7 +85,7 @@ Once installed, open any KiCad project folder in DeepSeek Harness and try asking
 | Risk-triggered simulation & engineering verification | — | Yes (`simulation`, `pcb-checks`, `lessons`) |
 | Costing, sourcing & fab-ready manufacturing orders | — | Yes (`costing`, `manufacturing-order`, `tool-adapters`) |
 
-For the full production-grade **`hardware-design-to-order`** Skill (proven end-to-end on real 4-layer wireless & FOC motor-control boards), follow **@multigram** on Xiaohongshu / GitHub.
+For the full production-grade **`hardware-design-to-order` Pro Skill** (proven end-to-end on real 4-layer wireless & FOC motor-control boards) or 1-on-1 hardware/AI workflow support, visit **[@multigram on Afdian](https://afdian.com/a/multigram)** or follow **@multigram** on Xiaohongshu / GitHub.
 
 ---
 
